@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: siteKeywords,
-  authors: [{ name: "M. Fajri Ramadhan", url: siteUrl }],
-  creator: "M. Fajri Ramadhan",
-  publisher: "M. Fajri Ramadhan",
+  authors: [{ name: "Marina Wulandari", url: siteUrl }],
+  creator: "Marina Wulandari",
+  publisher: "Marina Wulandari",
   category: "technology",
   applicationName: siteName,
   robots: {
@@ -99,8 +99,8 @@ export default function RootLayout({
       {
         "@type": "Person",
         "@id": personId,
-        name: "M. Fajri Ramadhan",
-        alternateName: ["MFRDHN", "Muhammad Fajri Ramadhan"],
+        name: "Marina Wulandari",
+        alternateName: ["Marina Wulandari"],
         url: siteUrl,
         image: `${siteUrl}/aset/pp.png`,
         jobTitle: "Full-Stack Developer",
@@ -118,8 +118,7 @@ export default function RootLayout({
         sameAs: socialLinks,
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Jonggol",
-          addressRegion: "West Java",
+          addressLocality: "Yogyakarta",
           addressCountry: "ID",
         },
       },

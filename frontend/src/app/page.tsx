@@ -1,19 +1,15 @@
 import Hero from "@/components/sections/Hero";
 import AboutMe from "@/components/sections/AboutMe";
+import ProfessionalExperience from "@/components/sections/ProfessionalExperience";
+import Education from "@/components/sections/Education";
+import LeadershipExperience from "@/components/sections/LeadershipExperience";
 import Projects from "@/components/sections/Projects";
 import Certificates from "@/components/sections/Certificates";
 import Contact from "@/components/sections/Contact";
 import Reveal from "@/components/ui/Reveal";
-import { fetchCertificates, fetchProjects } from "@/lib/laravel";
+import { certificates, projects } from "@/lib/content";
 
-export const revalidate = 60;
-
-export default async function Home() {
-  const [projects, certificates] = await Promise.all([
-    fetchProjects(),
-    fetchCertificates(),
-  ]);
-
+export default function Home() {
   return (
     <main className="relative bg-[#0a0a0a] overflow-x-clip [touch-action:pan-y_pinch-zoom]">
       <section id="home" className="relative h-screen w-full overflow-hidden">
@@ -22,6 +18,18 @@ export default async function Home() {
 
       <Reveal id="about" className="relative z-30 -mt-1">
         <AboutMe />
+      </Reveal>
+
+      <Reveal id="experience" className="relative z-20 -mt-1">
+        <ProfessionalExperience />
+      </Reveal>
+
+      <Reveal id="education" className="relative z-20 -mt-1">
+        <Education />
+      </Reveal>
+
+      <Reveal id="leadership" className="relative z-20 -mt-1">
+        <LeadershipExperience />
       </Reveal>
 
       <Reveal id="projects" className="relative z-20 -mt-1">

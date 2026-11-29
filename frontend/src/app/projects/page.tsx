@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Projects from "@/components/sections/Projects";
-import { fetchProjects } from "@/lib/laravel";
+import { projects } from "@/lib/content";
 import { siteName, siteUrl } from "@/lib/site";
-
-export const revalidate = 60;
 
 const title = "Archived Works";
 const description =
-  "The full archive of selected projects by M. Fajri Ramadhan — web applications, e-commerce systems, and management tools.";
+  "The full archive of selected projects by Marina Wulandari — web applications, e-commerce systems, and management tools.";
 
 export const metadata: Metadata = {
   title,
@@ -38,9 +36,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ArchivePage() {
-  const projects = await fetchProjects();
-
+export default function ArchivePage() {
   return (
     <main className="bg-[#020202] pt-16 overflow-x-clip [touch-action:pan-y_pinch-zoom]">
       <Projects projects={projects} showCta={false} />

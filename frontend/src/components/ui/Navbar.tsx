@@ -48,10 +48,10 @@ export default function Navbar() {
           transition={{ duration: 0.6, ease: easeOutExpo }}
           className="relative cursor-pointer"
         >
-          <Link href="/" aria-label="M Fajri Ramadhan — Home">
+          <Link href="/" aria-label="Marina Wulandari — Home">
             <Image
               src="/aset/logoportfolio.png"
-              alt="M Fajri Ramadhan"
+              alt="Marina Wulandari"
               width={50}
               height={50}
               priority
@@ -77,7 +77,7 @@ export default function Navbar() {
           ))}
 
           <motion.a
-            href="https://wa.me/6282173774337?text=Halo%20Fajri,%20aku%20melihat%20portfolio%20kamu."
+            href="https://wa.me/6282280717822?text=Halo%20Marina,%20aku%20melihat%20portfolio%20kamu."
             target="_blank"
             rel="noopener noreferrer"
             initial={{ opacity: 0, scale: 0.9 }}

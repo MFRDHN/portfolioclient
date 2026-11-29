@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
-import { fetchProjects } from "@/lib/laravel";
+import { projects } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const projects = await fetchProjects();
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [

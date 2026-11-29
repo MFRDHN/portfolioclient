@@ -6,6 +6,7 @@ import type { Certificate } from "@/lib/types";
 import { FaTimes, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { useLenis } from "lenis/react";
 import { easeOutExpo, springSoft, springSnappy } from "@/lib/animations";
+import AmbientRedGlow from "@/components/effects/AmbientRedGlow";
 
 function useResponsiveDimensions() {
   const [dims, setDims] = useState({ cardWidth: 400, gap: 28, cardHeight: 440, isCompact: false });
@@ -183,6 +184,7 @@ export default function Certificates({ certificates }: { certificates: Certifica
         <div
           className="relative w-full min-h-screen bg-[#0a0a0a] rounded-t-[80px] md:rounded-t-[120px] border-t-[3px] border-x-[3px] border-white/5 shadow-[0_-50px_80px_rgba(0,0,0,0.5)] -mt-24 overflow-hidden"
         >
+          <AmbientRedGlow />
           <ParticleField />
 
           <div className="relative z-10 w-full px-6 md:px-12 lg:px-24 py-24 md:py-40">
@@ -210,8 +212,8 @@ export default function Certificates({ certificates }: { certificates: Certifica
                   No certificates published yet.
                 </p>
               )}
-              <div className="absolute left-0 top-0 bottom-0 w-32 md:w-48 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 pointer-events-none" />
-              <div className="absolute right-0 top-0 bottom-0 w-32 md:w-48 bg-gradient-to-l from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 pointer-events-none" />
+              <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 pointer-events-none" />
+              <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-[#0a0a0a] via-[#0a0a0a]/80 to-transparent z-10 pointer-events-none" />
 
               <button
                 type="button"
@@ -343,7 +345,7 @@ export default function Certificates({ certificates }: { certificates: Certifica
                 <FaChevronRight size={24} />
               </button>
 
-              <div className="relative w-full aspect-[4/3] max-h-[70vh] bg-[#111] overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center" style={{ borderRadius: 14 }}>
+              <div className="relative w-full aspect-[4/3] max-h-[55vh] md:max-h-[65vh] bg-[#111] overflow-hidden border border-white/10 shadow-2xl flex items-center justify-center" style={{ borderRadius: 14 }}>
                 {activeCertificate.image ? (
                   <Image
                     src={activeCertificate.image}
@@ -367,6 +369,17 @@ export default function Certificates({ certificates }: { certificates: Certifica
                   </p>
                 </div>
               </div>
+
+              {activeCertificate.description && (
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.15, ease: easeOutExpo }}
+                  className="mt-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 px-5 py-4 text-white/80 font-mono text-[11px] leading-relaxed shadow-2xl"
+                >
+                  {activeCertificate.description}
+                </motion.div>
+              )}
             </motion.div>
           </motion.div>
         )}
@@ -384,52 +397,24 @@ function CardContent({
   isActive: boolean;
   isHovered: boolean;
 }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const el = cardRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    el.style.setProperty("--spot-x", `${x}%`);
-    el.style.setProperty("--spot-y", `${y}%`);
-  }, []);
-
   return (
     <div
-      ref={cardRef}
       className="w-full h-full relative overflow-hidden transition-all duration-500 will-change-transform"
       style={{
         borderRadius: 12,
-        background: "rgba(10,10,10,0.6)",
+        background: "rgba(255,255,255,0.72)",
         backdropFilter: "blur(16px)",
         WebkitBackdropFilter: "blur(16px)",
         border: isActive
-          ? "1px solid rgba(220,38,38,0.3)"
+          ? "2.5px solid rgba(0,0,0,0.12)"
           : isHovered
-          ? "1px solid rgba(255,255,255,0.12)"
-          : "1px solid rgba(255,255,255,0.06)",
+          ? "2.5px solid rgba(0,0,0,0.18)"
+          : "2.5px solid rgba(0,0,0,0.08)",
         boxShadow: isActive
-          ? "0 20px 40px -12px rgba(220,38,38,0.20)"
-          : "0 8px 20px -8px rgba(0,0,0,0.3)",
+          ? "0 20px 40px -12px rgba(0,0,0,0.18)"
+          : "0 8px 20px -8px rgba(0,0,0,0.35)",
       }}
-      onMouseMove={handleMouseMove}
     >
-      <div
-        className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-500"
-        style={{
-          opacity: isHovered ? 1 : isActive ? 0.5 : 0,
-          background: "radial-gradient(circle 220px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(220,38,38,0.25), transparent 70%)",
-        }}
-      />
-      <div
-        className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-500"
-        style={{
-          opacity: isHovered ? 1 : 0,
-          background: "radial-gradient(circle 80px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255,255,255,0.12) 0%, transparent 60%)",
-        }}
-      />
       <motion.div
         className="absolute inset-0 pointer-events-none z-20"
         style={{ borderRadius: 12 }}
@@ -440,19 +425,26 @@ function CardContent({
         <div
           className="w-full h-full"
           style={{
-            background: "linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.06) 55%, transparent 75%)",
+            background: "linear-gradient(105deg, transparent 25%, rgba(255,255,255,0.35) 45%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.35) 55%, transparent 75%)",
           }}
         />
       </motion.div>
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-red-600/25 to-transparent z-20 pointer-events-none" />
-      <div className="absolute inset-0 opacity-[0.05] pointer-events-none" style={{ background: cert.gradient }} />
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-black/10 to-transparent z-20 pointer-events-none" />
 
       <div className="relative z-10 p-5 flex flex-col h-full">
-        {cert.subtitle && <span className="font-mono text-[9px] text-white/40 uppercase tracking-[0.12em]">{cert.subtitle}</span>}
+        <div className="inline-flex max-w-full items-center gap-2 rounded-md bg-red-600 px-2.5 py-1 self-start">
+          {cert.subtitle && (
+            <>
+              <span className="font-mono text-[8px] text-white uppercase tracking-widest truncate">{cert.subtitle}</span>
+              <span className="h-2.5 w-px flex-shrink-0 bg-white/50" />
+            </>
+          )}
+          <span className="font-mono text-[8px] text-white uppercase tracking-widest flex-shrink-0">{cert.date}</span>
+        </div>
         <div className="flex-1 flex items-center justify-center my-3">
           <div
             className="w-full aspect-[4/3] rounded-lg overflow-hidden flex items-center justify-center"
-            style={{ background: `linear-gradient(135deg, ${cert.color}15, transparent)`, border: "1px solid rgba(255,255,255,0.06)" }}
+            style={{ background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.08)" }}
           >
             {cert.image ? (
               <Image src={cert.image} alt={cert.title} width={400} height={300} className="w-full h-full object-contain p-2" />
@@ -461,14 +453,13 @@ function CardContent({
                 <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: `${cert.color}20` }}>
                   <span className="font-monument text-sm" style={{ color: cert.color }}>{cert.title.charAt(0)}</span>
                 </div>
-                <span className="font-mono text-[8px] text-white/20 uppercase tracking-widest">Certificate</span>
+                <span className="font-mono text-[8px] text-neutral-400 uppercase tracking-widest">Certificate</span>
               </div>
             )}
           </div>
         </div>
         <div className="mt-auto">
-          <h3 className="font-[family-name:var(--font-monument)] text-xs text-white/80 leading-relaxed tracking-normal line-clamp-2">{cert.title}</h3>
-          <p className="font-mono text-[8px] text-white/30 uppercase tracking-widest mt-1.5">{cert.date}</p>
+          <h3 className="font-[family-name:var(--font-monument)] text-xs text-neutral-800 leading-relaxed tracking-normal line-clamp-2">{cert.title}</h3>
         </div>
       </div>
     </div>

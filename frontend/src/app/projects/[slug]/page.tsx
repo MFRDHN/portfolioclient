@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { fetchProject, fetchProjects } from "@/lib/laravel";
+import { getProject, projects } from "@/lib/content";
 import { personId, siteName, siteUrl } from "@/lib/site";
 import ProjectDetailClient from "./ProjectDetailClient";
-
-export const revalidate = 60;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  const projects = await fetchProjects();
+export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
@@ -22,7 +19,7 @@ function summarize(text: string, max = 160) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = await fetchProject(slug);
+  const project = getProject(slug);
 
   if (!project) {
     return {
@@ -64,7 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProjectDetail({ params }: PageProps) {
   const { slug } = await params;
-  const project = await fetchProject(slug);
+  const project = getProject(slug);
 
   if (!project) notFound();
 

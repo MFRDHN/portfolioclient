@@ -14,7 +14,7 @@ export default function FloatingDecor() {
       >
         <p>LAT: -6.4526</p>
         <p>LONG: 107.0508</p>
-        <p>JONGGOL // IDN</p>
+        <p>JOGJA // IDN</p>
       </motion.div>
 
       {/*  SCROLL INDICATOR LINE  */}

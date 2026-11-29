@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Project } from "@/lib/types";
 import { FiArrowUpRight } from "react-icons/fi";
 import { easeOutExpo } from "@/lib/animations";
+import AmbientRedGlow from "@/components/effects/AmbientRedGlow";
 
 const aspectClasses = [
   "aspect-[16/10]",
@@ -21,6 +22,7 @@ export default function Projects({ projects, showCta = true }: { projects: Proje
     >
       <div className="absolute top-0 right-0 w-[40vw] h-[40vw] bg-[#950101]/10 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[30vw] h-[30vw] bg-[#3e0000]/20 blur-[100px] rounded-full pointer-events-none" />
+      <AmbientRedGlow />
 
       <motion.div
         initial={{ x: "0%" }}
@@ -28,8 +30,8 @@ export default function Projects({ projects, showCta = true }: { projects: Proje
         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
         className="absolute whitespace-nowrap text-[10vh] md:text-[14vh] font-monument uppercase text-white/[0.03] pointer-events-none z-0 top-1/2 -translate-y-1/2"
       >
-        <span>M.Fajri Ramadhan 2026 — Projects — Development — Design — Archived Works —&nbsp;</span>
-        <span>M.Fajri Ramadhan 2026 — Projects — Development — Design — Archived Works —&nbsp;</span>
+        <span>Marina Wulandari 2026 — Projects — Development — Design — Archived Works —&nbsp;</span>
+        <span>Marina Wulandari 2026 — Projects — Development — Design — Archived Works —&nbsp;</span>
       </motion.div>
 
       <div className="relative z-10 max-w-6xl mx-auto mb-12 md:mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">

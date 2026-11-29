@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { FaWhatsapp, FaGithub, FaLinkedin, FaInstagram, FaArrowUp } from "react-icons/fa";
+import { FaWhatsapp, FaLinkedin, FaInstagram, FaArrowUp } from "react-icons/fa";
 import FloatingDecor from "@/components/effects/FloatingDecor";
 import Magnetic from "@/components/effects/Magnetic";
 import { easeOutExpo, staggerContainer, fadeInUp } from "@/lib/animations";
@@ -48,22 +48,21 @@ export default function Contact() {
           <motion.div variants={fadeInUp} className="space-y-6">
             <h4 className="font-monument text-[10px] text-white/40 uppercase tracking-widest">Socials</h4>
             <div className="flex flex-col gap-4">
-              <SocialLink href="https://www.instagram.com/_mf.ramadhan_?igsh=MW9lbTI2OWp1aDU0dg==" label="Instagram" icon={<FaInstagram />} />
-              <SocialLink href="https://www.linkedin.com/in/m-fajri-ramadhan-919058373/" label="LinkedIn" icon={<FaLinkedin />} />
-              <SocialLink href="https://github.com/MFRDHN" label="GitHub" icon={<FaGithub />} />
-              <SocialLink href="https://wa.me/6282173774337?text=Halo%20Fajri,%20aku%20melihat%20portfolio%20kamu." label="WhatsApp" icon={<FaWhatsapp />} />
+              <SocialLink href="https://www.instagram.com/ailenowls" label="Instagram" icon={<FaInstagram />} />
+              <SocialLink href="https://www.linkedin.com/in/marina-wulandari-02b060433" label="LinkedIn" icon={<FaLinkedin />} />
+              <SocialLink href="https://wa.me/6282280717822?text=Halo%20Marina,%20aku%20melihat%20portfolio%20kamu." label="WhatsApp" icon={<FaWhatsapp />} />
             </div>
           </motion.div>
 
           <motion.div variants={fadeInUp} className="space-y-6">
             <h4 className="font-monument text-[10px] text-white/40 uppercase tracking-widest">Contact Details</h4>
             <div className="space-y-4">
-              <a href="mailto:gimmortal357@gmail.com" className="block font-monument text-xs sm:text-sm break-all hover:text-red-600 transition-colors duration-300">
-                gimmortal357@gmail.com
+              <a href="mailto:marinawulandari145@gmail.com" className="block font-monument text-xs sm:text-sm break-all hover:text-red-600 transition-colors duration-300">
+                marinawulandari145@gmail.com
               </a>
               <p className="text-white/40 font-mono text-xs uppercase leading-loose">
-                Jonggol, West Java, Indonesia <br />
-                Available for remote projects
+                Yogyakarta, Indonesia <br />
+                Open to Professional Opportunities
               </p>
             </div>
           </motion.div>
@@ -82,7 +81,7 @@ export default function Contact() {
 
             <div className="flex flex-wrap items-center gap-3 md:justify-end">
               <a
-                href="mailto:gimmortal357@gmail.com?subject=Project%20Inquiry"
+                href="mailto:marinawulandari145@gmail.com?subject=Project%20Inquiry"
                 className="px-6 py-4 bg-red-600 rounded-full font-monument text-[10px] uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all duration-300"
               >
                 Start a Project
@@ -109,7 +108,7 @@ export default function Contact() {
           transition={{ duration: 0.6, ease: easeOutExpo, delay: 0.3 }}
           className="flex flex-col md:flex-row justify-between items-center border-t border-white/5 pt-10 text-white/20 font-mono text-[9px] uppercase tracking-[0.3em]"
         >
-          <p>&copy; 2026 M. Fajri Ramadhan. All rights reserved.</p>
+          <p>&copy; 2026 Marina Wulandari. All rights reserved.</p>
           <p>Built with Next.js</p>
         </motion.div>
       </div>

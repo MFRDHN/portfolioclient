@@ -2,25 +2,17 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import {
-  FaLaravel, FaPhp, FaHtml5, FaCss3Alt, FaJs, FaBootstrap,
-  FaGithub, FaDownload,
-  FaUsers, FaLightbulb, FaRocket,
-  FaServer, FaDatabase, FaReact, FaRobot, FaMicrochip,
+  FaDownload, FaFilm,
+  FaUsers, FaRocket,
+  FaBullhorn, FaComments, FaHandshake, FaTasks,
+  FaShoppingCart, FaChartLine, FaBalanceScale,
+  FaFileWord, FaFileExcel, FaFilePowerpoint,
+  FaBrain, FaPalette, FaTrophy, FaPuzzlePiece, FaExchangeAlt,
 } from "react-icons/fa";
-import {
-  SiCodeigniter,
-  SiGit,
-  SiMysql,
-  SiTailwindcss,
-  SiFlutter,
-  SiDart,
-  SiNextdotjs,
-  SiCplusplus,
-  SiArduino,
-} from "react-icons/si";
-import { VscCode } from "react-icons/vsc";
+import { SiCanva, SiGoogle } from "react-icons/si";
 import { easeOutExpo, staggerContainer, fadeSlideUp, scaleBlurIn } from "@/lib/animations";
 import Magnetic from "@/components/effects/Magnetic";
+import AmbientRedGlow from "@/components/effects/AmbientRedGlow";
 
 export default function About() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,12 +29,13 @@ export default function About() {
       <div
         className="relative w-full bg-[#eeeeee] rounded-t-[80px] md:rounded-t-[120px] border-t-[3px] border-black/10 shadow-[0_-50px_80px_rgba(0,0,0,0.4)] -mt-24"
       >
+        <AmbientRedGlow tone="light" className="overflow-hidden rounded-t-[80px] md:rounded-t-[120px]" />
         <div className="absolute top-20 left-0 w-full overflow-hidden opacity-[0.04] pointer-events-none select-none">
           <motion.h2
             style={{ x: xWatermark }}
             className="font-monument text-[20vw] whitespace-nowrap text-black uppercase will-change-transform"
           >
-            M.Fajri Ramadhan — Laravel Developer —
+            Marina Wulandari — Laravel Developer —
           </motion.h2>
         </div>
 
@@ -70,16 +63,16 @@ export default function About() {
                 variants={fadeSlideUp}
                 className="space-y-6 pt-10 border-t border-black/10"
               >
-                <InfoItem label="Full Name" value="M. Fajri Ramadhan" />
-                <InfoItem label="Location" value="Jonggol, West Java" />
-                <InfoItem label="Specialization" value="Full-Stack Developer" />
-                <InfoItem label="Status" value="Student / Developer" />
+                <InfoItem label="Full Name" value="Marina Wulandari" />
+                <InfoItem label="Location" value="Yogyakarta, Indonesia" />
+                <InfoItem label="Specialization" value="Strategic Communication & Digital Media" />
+                <InfoItem label="Status" value="Open to Professional Opportunities" />
               </motion.div>
 
               <motion.div variants={fadeSlideUp}>
                 <Magnetic strength={0.15}>
                   <motion.a
-                    href="https://drive.google.com/file/d/13_SCTGzqxn83cPD3DdZ54qbRwqG85nSf/view?usp=sharing"
+                    href="https://drive.google.com/file/d/1Efpx1Xj0FcZ6bQ8m2TxSdGHetfbCAv5w/view?usp=drive_link"
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.05 }}
@@ -105,9 +98,13 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.9, ease: easeOutExpo, delay: 0.15 }}
-                className="text-[#333] text-lg md:text-xl font-medium leading-relaxed"
+                className="text-[#333] text-lg md:text-xl font-medium leading-relaxed whitespace-pre-line"
               >
-                I'm a Software Engineering student passionate about building practical digital solutions. I develop web applications using React, Laravel, and Livewire, with experience in API integration, deployment, and IoT projects. I enjoy creating user-friendly interfaces and continuously improving my skills in software development.
+                I’m a Government Science graduate with an entrepreneurial mindset and a strong interest in strategic communication, public relations, and the creative industry.
+
+My experience spans community engagement, project coordination, independent business ventures, and digital commerce. From coordinating cross-team community initiatives to independently managing over IDR 50 million in digital marketplace transactions, I have developed a practical understanding of communication, negotiation, market dynamics, and relationship building.
+
+I thrive at the intersection of people, business, and creativity. With a curious and adaptable mindset, I am continuously developing my capabilities in digital media, creative strategy, and brand communication to create value and contribute to meaningful initiatives.
               </motion.p>
 
               <motion.div
@@ -118,46 +115,41 @@ export default function About() {
                 className="space-y-6"
               >
                 <SkillCard
-                  title="Software Engineer"
+                  title="Professional Competencies"
                   icons={[
-                    { icon: <FaPhp />, color: "hover:text-[#777BB4]" },
-                    { icon: <FaLaravel />, color: "hover:text-[#FF2D20]" },
-                    { icon: <SiCodeigniter />, color: "hover:text-[#EE4323]" },
-                    { icon: <SiMysql />, color: "hover:text-[#4479A1]" },
-                    { icon: <FaHtml5 />, color: "hover:text-[#E34F26]" },
-                    { icon: <FaCss3Alt />, color: "hover:text-[#1572B6]" },
-                    { icon: <FaJs />, color: "hover:text-[#F7DF1E]" },
-                    { icon: <FaBootstrap />, color: "hover:text-[#7952B3]" },
-                    { icon: <SiTailwindcss />, color: "hover:text-[#06B6D4]" },
-                    { icon: <SiFlutter />, color: "hover:text-[#02569B]" },
-                    { icon: <SiDart />, color: "hover:text-[#0175C2]" },
-                    { icon: <FaReact />, color: "hover:text-[#61DAFB]" },
-                    { icon: <SiNextdotjs />, color: "hover:text-[#000000]" },
-                    { icon: <SiCplusplus />, color: "hover:text-[#00599C]" },
-                    { icon: <SiArduino />, color: "hover:text-[#00979D]" },
-                    { icon: <FaRobot />, color: "hover:text-[#00E5FF]" },
-                    { icon: <FaMicrochip />, color: "hover:text-[#E34F26]" },
+                    { icon: <FaBullhorn />, color: "hover:text-red-500", label: "Public Relation" },
+                    { icon: <FaComments />, color: "hover:text-blue-500", label: "Communication" },
+                    { icon: <FaHandshake />, color: "hover:text-emerald-500", label: "Stakeholder Engagement" },
+                    { icon: <FaTasks />, color: "hover:text-purple-500", label: "Project Coordination" },
+                    { icon: <FaShoppingCart />, color: "hover:text-orange-500", label: "Digital Commerce" },
+                    { icon: <FaChartLine />, color: "hover:text-green-600", label: "Market Analysis" },
+                    { icon: <FaBalanceScale />, color: "hover:text-amber-600", label: "Negotiation" },
+                    { icon: <FaRocket />, color: "hover:text-pink-500", label: "Entrepreneurship" },
                   ]}
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <SkillCard
-                    title="Tools & Server"
+                    title="Tools & Software"
                     icons={[
-                      { icon: <SiGit />, color: "hover:text-[#F05032]" },
-                      { icon: <FaGithub />, color: "hover:text-[#181717]" },
-                      { icon: <VscCode />, color: "hover:text-[#007ACC]" },
-                      { icon: <FaServer />, color: "hover:text-[#22B14C]" },
-                      { icon: <FaDatabase />, color: "hover:text-[#FB7E14]" },
+                      { icon: <SiCanva />, color: "hover:text-[#00C4CC]", label: "Canva" },
+                      { icon: <FaFilm />, color: "hover:text-[#63C3F3]", label: "CapCut" },
+                      { icon: <FaFileWord />, color: "hover:text-blue-500", label: "Word" },
+                      { icon: <FaFileExcel />, color: "hover:text-green-500", label: "Excel" },
+                      { icon: <FaFilePowerpoint />, color: "hover:text-orange-500", label: "PowerPoint" },
+                      { icon: <SiGoogle />, color: "hover:text-[#4285F4]", label: "Workspace" },
                     ]}
                   />
 
                   <SkillCard
                     title="Soft Skills"
                     icons={[
-                      { icon: <FaLightbulb />, color: "hover:text-yellow-500" },
-                      { icon: <FaRocket />, color: "hover:text-orange-500" },
-                      { icon: <FaUsers />, color: "hover:text-blue-500" },
+                      { icon: <FaBrain />, color: "hover:text-yellow-500", label: "Critical Thinking" },
+                      { icon: <FaPalette />, color: "hover:text-purple-500", label: "Creativity" },
+                      { icon: <FaTrophy />, color: "hover:text-amber-500", label: "Leadership" },
+                      { icon: <FaPuzzlePiece />, color: "hover:text-green-500", label: "Problem Solving" },
+                      { icon: <FaExchangeAlt />, color: "hover:text-blue-500", label: "Adaptability" },
+                      { icon: <FaUsers />, color: "hover:text-indigo-500", label: "Team Work" },
                     ]}
                   />
                 </div>
@@ -177,9 +169,9 @@ export default function About() {
                 key={i}
                 className="flex gap-12 items-center text-white/20 font-monument text-2xl uppercase tracking-widest"
               >
-                <span>Clean Code</span>{" "}
+                <span>Profesional</span>{" "}
                 <div className="w-3 h-3 bg-red-600 rounded-full" />
-                <span>Scalable System</span>{" "}
+                <span>Innovative Solutions</span>{" "}
                 <div className="w-3 h-3 bg-red-600 rounded-full" />
               </div>
             ))}
@@ -208,25 +200,32 @@ function SkillCard({
   icons,
 }: {
   title: string;
-  icons: { icon: React.ReactNode; color: string }[];
+  icons: { icon: React.ReactNode; color: string; label?: string }[];
 }) {
   return (
     <motion.div
       variants={scaleBlurIn}
-      className="p-8 border border-black/10 bg-white/40 hover:bg-white hover:shadow-2xl transition-all duration-500 rounded-[40px] group flex flex-col justify-between h-full"
+      className="p-6 sm:p-8 border border-black/10 bg-white/40 hover:bg-white hover:shadow-2xl transition-all duration-500 rounded-[40px] group flex flex-col justify-between h-full min-w-0"
     >
-      <h4 className="font-monument text-[10px] text-black/40 uppercase tracking-[0.2em] mb-8 group-hover:text-red-600 transition-colors duration-300">
+      <h4 className="font-monument text-[10px] text-black/40 uppercase tracking-[0.2em] mb-8 text-center sm:text-left group-hover:text-red-600 transition-colors duration-300">
         {title}
       </h4>
-      <div className="flex flex-wrap gap-5 items-center mt-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-4 items-start mt-auto">
         {icons.map((item, idx) => (
           <motion.div
             key={idx}
-            whileHover={{ scale: 1.3, y: -5 }}
+            whileHover={{ scale: 1.15, y: -5 }}
             transition={{ type: "spring", stiffness: 400, damping: 15 }}
-            className={`text-3xl text-black/20 transition-colors duration-300 ${item.color} cursor-pointer`}
+            className="flex flex-col items-center gap-2 cursor-pointer"
           >
-            {item.icon}
+            <div className={`text-3xl text-black/20 transition-colors duration-300 ${item.color}`}>
+              {item.icon}
+            </div>
+            {item.label && (
+              <span className="text-[9px] font-mono text-black/40 text-center uppercase tracking-wide leading-tight break-words">
+                {item.label}
+              </span>
+            )}
           </motion.div>
         ))}
       </div>

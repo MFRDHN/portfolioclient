@@ -2,7 +2,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
-import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaInstagram, FaLinkedin } from "react-icons/fa";
 import Magnetic from "@/components/effects/Magnetic";
 import ShinyText from "@/components/react-bits/ShinyText";
 import { easeOutExpo, staggerContainer, fadeInUp } from "@/lib/animations";
@@ -68,9 +68,8 @@ export default function Hero() {
         className="absolute left-6 md:left-10 top-1/2 -translate-y-1/2 z-[40] flex flex-col gap-8"
       >
         {[
-          { Icon: FaInstagram, href: "https://www.instagram.com/_mf.ramadhan_?igsh=MW9lbTI2OWp1aDU0dg==" },
-          { Icon: FaLinkedin, href: "https://www.linkedin.com/in/m-fajri-ramadhan-919058373/" },
-          { Icon: FaGithub, href: "https://github.com/MFRDHN" },
+          { Icon: FaInstagram, href: "https://www.instagram.com/ailenowls" },
+          { Icon: FaLinkedin, href: "https://www.linkedin.com/in/marina-wulandari-02b060433" },
         ].map((item) => (
           <motion.div key={item.href} variants={fadeInUp}>
             <Magnetic strength={0.2}>
@@ -104,7 +103,7 @@ export default function Hero() {
             className="font-monument text-[13vw] md:text-[11vw] text-white leading-none uppercase will-change-transform will-change-filter"
           >
             <ShinyText
-              text="M FAJRI"
+              text="MARINA"
               speed={3}
               color="#ffffff"
               shineColor="#991b1b"
@@ -122,7 +121,7 @@ export default function Hero() {
             className="font-monument text-[13vw] md:text-[11vw] uppercase tracking-tight will-change-transform will-change-filter opacity-40"
           >
             <ShinyText
-              text="RAMADHAN"
+              text="WULANDARI"
               speed={5}
               color="transparent"
               shineColor="rgba(255,180,180,0.7)"
@@ -138,17 +137,17 @@ export default function Hero() {
         initial={{ y: "100%", scale: 0.6, opacity: 0 }}
         animate={{ y: 0, scale: 1, opacity: 1 }}
         transition={{ duration: 2, ease: easeOutExpo, delay: 0.9 }}
-        className="absolute bottom-0 z-[10] w-full h-[65vh] md:h-[85vh] flex justify-center items-end pointer-events-none will-change-transform"
+        className="absolute bottom-0 z-[10] w-full h-[60vh] md:h-[78vh] flex justify-center items-end pointer-events-none will-change-transform"
       >
         <div className="relative h-full flex items-end justify-center">
           <div className="absolute bottom-0 w-[100%] h-[30%] bg-red-600/20 blur-[120px] rounded-full" />
           <div className="h-full flex items-end justify-center">
             <Image
-              src="/aset/pp.png"
-              alt="M Fajri Ramadhan - Full-Stack Developer"
+              src="/aset/ppp.webp"
+              alt="Marina Wulandari - Full-Stack Developer"
               width={1400}
               height={1400}
-              className="h-full w-auto object-contain object-bottom scale-[1.1] md:scale-[1.2] drop-shadow-[0_30px_60px_rgba(0,0,0,0.9)]"
+              className="h-full w-auto object-contain object-bottom scale-[1.18] md:scale-[1.32] drop-shadow-[0_30px_60px_rgba(0,0,0,0.9)]"
               priority
             />
           </div>
