@@ -72,7 +72,7 @@ export default function About() {
               <motion.div variants={fadeSlideUp}>
                 <Magnetic strength={0.15}>
                   <motion.a
-                    href="https://drive.google.com/file/d/1Efpx1Xj0FcZ6bQ8m2TxSdGHetfbCAv5w/view?usp=drive_link"
+                    href="https://drive.google.com/drive/folders/1u95LkwsfLu2x8Q6Jsj1kXw-urhWq9V--"
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.05 }}
